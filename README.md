@@ -10,3 +10,8 @@ Repository Access - Only Select Repositories - Select Repositories
 
 Include the new one from the pulldown.
 
+## Log in with PAT
+
+* `gh auth login`
+
+Paste in new PAT where prompted.
