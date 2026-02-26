@@ -35,7 +35,7 @@ def text_node_to_html_node(text_node):
             "src":text_node.url,
             "alt":text_node.text,
         }
-        return LeafNode("img",None,props)
+        return LeafNode("img","",props)
 
 
 class TextNode:
