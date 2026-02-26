@@ -36,6 +36,16 @@ class TestLeafNode(unittest.TestCase):
         self.assertEqual(f"{node}", 'LeafNode(tag:p, value:Hello, world!, props:None)')
 
 class TestParentNode(unittest.TestCase):
+    def test_parent_to_html_none(self):
+        node = ParentNode(None, None)
+        with  self.assertRaises(ValueError):
+            node.to_html()
+
+    def test_parent_to_html_child_none(self):
+        node = ParentNode("span", None)
+        with  self.assertRaises(ValueError):
+            node.to_html()
+
     def test_to_html_with_children(self):
         child_node = LeafNode("span", "child")
         parent_node = ParentNode("div", [child_node])
@@ -49,3 +59,5 @@ class TestParentNode(unittest.TestCase):
             parent_node.to_html(),
             "<div><span><b>grandchild</b></span></div>",
         )
+
+    # Submit and see what tests the author used. Consider using them as well.

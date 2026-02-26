@@ -41,7 +41,16 @@ class ParentNode(HTMLNode):
         super().__init__(tag, None, children , props)
 
     def to_html(self):
-        if not self.value:
-            raise ValueError("A parent node must have a value (and a tag)")
+        if not self.children:
+            raise ValueError("A parent node must have a child node (and a tag)")
         if not self.tag:
             raise ValueError("A parent node must have a tag")
+        
+        # When we get to leaf nodes, the actual HTML values get added
+        # until then, it's just tags.
+        html_result = f"<{self.tag}>"
+        for child in self.children:
+            html_result += child.to_html()
+        html_result += f"</{self.tag}>"
+
+        return html_result
