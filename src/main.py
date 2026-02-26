@@ -1,6 +1,5 @@
 from textnode import TextNode
 
-
 def main():
   node = TextNode("text goes here","type goes here","url goes here")
   print(node)
