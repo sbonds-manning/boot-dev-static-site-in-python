@@ -11,7 +11,7 @@ class HTMLNode:
     def props_to_html(self):
         html_props = ""
         if self.props is None:
-            return None
+            return ""
         
         for prop in self.props:
             html_props += f" {prop}=\"{self.props[prop]}\""
@@ -31,7 +31,7 @@ class LeafNode(HTMLNode):
         if not self.tag:
             return self.value
         
-        return f"<{self.tag}>{self.value}</{self.tag}>"
+        return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
 
     def __repr__(self):
         return f"LeafNode(tag:{self.tag}, value:{self.value}, props:{self.props})"
